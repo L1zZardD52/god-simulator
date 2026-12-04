@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Biome Lab</title>
+    <link rel="stylesheet" href="/css/app.css" />
+  </head>
+  <body>
+    <!-- Главная карта полностью рисуется в Canvas; поверх неё находятся панели управления. -->
+    <canvas id="cv"></canvas>
+    <!-- Верхняя панель времени и общих показателей мира. -->
+    <div id="top" class="glass">
+      <b>🌍 Biome Lab</b><button id="bp" title="Пауза">⏸</button><button data-v="1">1×</button
+      ><button data-v="3">3×</button><button data-v="8">8×</button
+      ><button id="bdn" title="Переключить день/ночь">🌙</button><span id="st"></span
+      ><span id="gn" style="color: #9fb3c6; margin-left: 6px; font-size: 12px"></span>
+    </div>
+    <!-- Действия уровня всего мира: генерация карты и панель настроек. -->
+    <div id="tr" class="glass">
+      <button id="bg" title="Новый мир">🎲</button><button id="bset" title="Настройки">⚙</button>
+    </div>
+    <!-- Нижняя панель выбора вкладки и активного инструмента. -->
+    <div id="dock" class="glass">
+      <div id="tabs"></div>
+      <div id="tools"></div>
+    </div>
+    <!-- Боковая панель настроек открывается поверх карты. -->
+    <div id="drawer" class="glass"></div>
+    <div
+      id="info"
+      class="glass"
+      style="left: 12px; bottom: 14px; padding: 10px 14px; display: none; line-height: 1.6"
+    ></div>
+    <!-- Контекстная подсказка по управлению Canvas. -->
+    <div id="hint">ЛКМ — применить · ПКМ — двигать · колесо — масштаб · пробел — пауза</div>
+    <!-- Подключать строго по порядку: каждый следующий модуль использует предыдущие. -->
+    <script src="/js/config.js"></script>
+    <script src="/js/world.js"></script>
+    <script src="/js/simulation.js"></script>
+    <script src="/js/input.js"></script>
+    <script src="/js/renderer.js"></script>
+    <script src="/js/ui.js"></script>
+    <script src="/js/main.js"></script>
+  </body>
+</html>
+<!-- Нижняя панель выбора кистей и вкладок инструментов. -->
+<!-- Панели настроек, сведений об объекте и подсказки управления. -->
+<!-- Скрипты подключаются в порядке зависимостей: настройки → модель → логика → ввод/графика/UI → запуск. -->

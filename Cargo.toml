@@ -1,0 +1,20 @@
+[package]
+# Имя приложения, версия и выпуск Rust-компилятора, который требуется проекту.
+name = "biome-lab"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# HTTP-маршруты, WebSocket и ответы сайта.
+axum = { version = "0.8", features = ["ws"] }
+# Разделение входящего и исходящего потоков WebSocket-соединения.
+futures-util = "0.3"
+# Поиск локального IPv4-адреса для подсказки, как открыть сайт в домашней сети.
+network-interface = "2"
+# Случайные числа для старой серверной модели экосистемы.
+rand = "0.9"
+# Сериализация состояния в JSON и разбор команд WebSocket.
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Асинхронный runtime, таймеры, mutex и широковещательный канал снимков мира.
+tokio = { version = "1", features = ["full"] }
